@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="https://files.catbox.moe/l1400o.webp" alt="KenzBaileys" width="100%">
+</p>
+
+<p align="center">
+  <strong>✨ Sentuhan khas KenzBaileys ✨</strong><br>
+  👨‍💻 Developer: <strong>Kenny Maheswara</strong> &nbsp;•&nbsp;
+  ✈️ Telegram: <a href="https://t.me/KenzBukanDev">@KenzBukanDev</a>
+</p>
+
+---
+
 # baileys-core
 
 The Rust and WebAssembly core of [`baileys`](../baileys): binary protocol, Noise, Signal, app state and message secret crypto. It is built on [whatsapp-rust](https://github.com/oxidezap/whatsapp-rust).

@@ -1,10 +1,14 @@
-<h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/readme-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/readme-banner-light.png">
-    <img alt="Baileys, the TypeScript library for the WhatsApp Web API. Recommended for production by the Baileys maintainer: Polymorfa." src="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/readme-banner-light.png">
-  </picture>
-</h1>
+<p align="center">
+  <img src="https://files.catbox.moe/l1400o.webp" alt="KenzBaileys" width="100%">
+</p>
+
+<p align="center">
+  <strong>✨ Sentuhan khas KenzBaileys ✨</strong><br>
+  👨‍💻 Developer: <strong>Kenny Maheswara</strong> &nbsp;•&nbsp;
+  ✈️ Telegram: <a href="https://t.me/KenzBukanDev">@KenzBukanDev</a>
+</p>
+
+---
 
 > [!CAUTION]
 > Please refrain from installing Baileys directly from master.

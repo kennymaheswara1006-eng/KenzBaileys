@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="https://files.catbox.moe/l1400o.webp" alt="KenzBaileys" width="100%">
+</p>
+
+<p align="center">
+  <strong>✨ Sentuhan khas KenzBaileys ✨</strong><br>
+  👨‍💻 Developer: <strong>Kenny Maheswara</strong> &nbsp;•&nbsp;
+  ✈️ Telegram: <a href="https://t.me/KenzBukanDev">@KenzBukanDev</a>
+</p>
+
+---
+
 # Mintlify Starter Kit
 
 Use the starter kit to get your docs deployed and ready to customize.

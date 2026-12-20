@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="https://files.catbox.moe/l1400o.webp" alt="KenzBaileys" width="100%">
+</p>
+
+<p align="center">
+  <strong>✨ Sentuhan khas KenzBaileys ✨</strong><br>
+  👨‍💻 Developer: <strong>Kenny Maheswara</strong> &nbsp;•&nbsp;
+  ✈️ Telegram: <a href="https://t.me/KenzBukanDev">@KenzBukanDev</a>
+</p>
+
+---
+
 # protococktail
 
 The WhatsApp protobuf schema (`WAProto.proto`) and its generated [protobufjs](https://github.com/protobufjs/protobuf.js) bindings, as used by [Baileys](https://github.com/WhiskeySockets/Baileys). The schema is extracted from the WhatsApp Web client, and each release records which client revision it came from.

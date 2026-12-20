@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="https://files.catbox.moe/l1400o.webp" alt="KenzBaileys" width="100%">
+</p>
+
+<p align="center">
+  <strong>✨ Sentuhan khas KenzBaileys ✨</strong><br>
+  👨‍💻 Developer: <strong>Kenny Maheswara</strong> &nbsp;•&nbsp;
+  ✈️ Telegram: <a href="https://t.me/KenzBukanDev">@KenzBukanDev</a>
+</p>
+
+---
+
 # Auth-state migration matrix
 
 Users upgrading Baileys must keep their session: no relogin, no broken chats. This directory holds the tooling that checks that for every release a user can be upgrading from. It gates every release.

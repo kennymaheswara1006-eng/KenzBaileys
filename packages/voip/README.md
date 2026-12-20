@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="https://files.catbox.moe/l1400o.webp" alt="KenzBaileys" width="100%">
+</p>
+
+<p align="center">
+  <strong>✨ Sentuhan khas KenzBaileys ✨</strong><br>
+  👨‍💻 Developer: <strong>Kenny Maheswara</strong> &nbsp;•&nbsp;
+  ✈️ Telegram: <a href="https://t.me/KenzBukanDev">@KenzBukanDev</a>
+</p>
+
+---
+
 # baileys-voip
 
 Voice and video calls for [Baileys](https://github.com/WhiskeySockets/Baileys): place a call, answer one, start or join a group call or a call link, play audio and video into it and read the other side's audio and video out of it.
