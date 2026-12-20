@@ -48,6 +48,8 @@ export type PairingOptions = {
 	maxRequests?: number
 	/** pause between retries of a refused request. Default 1500, multiplied by the retry number. */
 	retryDelayMs?: number
+/** your own 8-character code instead of a random one. Letters and digits only, no 0, I, O or U. */
+customCode?: string
 }
 
 export type ConnectionManagerOptions = {
@@ -96,6 +98,17 @@ export const normalizePhoneNumber = (input: string) => {
 	return digits
 }
 
+export const normalizeCustomPairingCode = (input: string) => {
+const code = input.replace(/[\s-]/g, '').toUpperCase()
+if (!/^[1-9A-HJ-NP-TV-Z]{8}$/.test(code)) {
+throw new Boom('Custom pairing code must be 8 characters: letters and digits, without 0, I, O and U', {
+statusCode: 400
+})
+}
+
+return code
+}
+
 export const formatPairingCode = (code: string) => (code.length === 8 ? `${code.slice(0, 4)}-${code.slice(4)}` : code)
 
 const messageCacheKey = (key: WAMessageKey) => `${key.remoteJid}:${key.id}`
@@ -121,6 +134,7 @@ export const makeConnectionManager = (options: ConnectionManagerOptions) => {
 	const maxPairingRequests = options.pairing?.maxRequests ?? 5
 	const pairingRetryDelayMs = options.pairing?.retryDelayMs ?? 1500
 	const phoneNumber = options.phoneNumber ? normalizePhoneNumber(options.phoneNumber) : undefined
+const customCode = options.pairing?.customCode ? normalizeCustomPairingCode(options.pairing.customCode) : undefined
 
 	const emitter = new EventEmitter()
 	emitter.setMaxListeners(50)
@@ -223,7 +237,7 @@ export const makeConnectionManager = (options: ConnectionManagerOptions) => {
 
 			pairingRequests += 1
 			try {
-				const code = await sock.requestPairingCode(phoneNumber)
+				const code = await sock.requestPairingCode(phoneNumber, customCode)
 				emit('pairing-code', { code, formatted: formatPairingCode(code), phoneNumber })
 				return
 			} catch (err) {
