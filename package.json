@@ -3,14 +3,15 @@
   "version": "7.2.4",
   "description": "TypeScript library for the WhatsApp Web API",
   "type": "module",
-  "main": "./lib/index.js",
+  "main": "./index.js",
   "types": "./lib/index.d.ts",
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
-      "import": "./lib/index.js",
-      "default": "./lib/index.js"
+      "import": "./index.js",
+      "default": "./index.js"
     },
+    "./index.js": "./index.js",
     "./WAProto": {
       "types": "./WAProto/index.d.ts",
       "import": "./WAProto/index.js",
@@ -21,6 +22,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "index.js",
     "lib/**/*.js",
     "lib/**/*.d.ts",
     "WAProto/index.js",
