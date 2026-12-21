@@ -1,23 +1,11 @@
 .DS_Store
 .env
 *.tgz
-*/.DS_Store
-auth_info*.json
+node_modules/
+coverage/
+auth_info*/
 baileys_auth_info*
 baileys_store*.json
-browser-messages.json
-browser-token.json
-decoded-ws.json
-# typedoc output for any package
-packages/*/docs/api/
-lib
 messages*.json
-node_modules
-output.csv
-Proxy
-test.ts
-TestData
 wa-logs*
-wa-bench-logs*
 test.db
-coverage

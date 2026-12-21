@@ -1,101 +1,51 @@
-<p align="center">
-  <img src="https://files.catbox.moe/l1400o.webp" alt="KenzBaileys — WhatsApp dan Telegram" width="100%">
-</p>
+# KenzBaileys
 
-<h1 align="center">✨ KenzBaileys ✨</h1>
+KenzBaileys adalah fork siap-pakai dari [Baileys](https://github.com/WhiskeySockets/Baileys), library Node.js untuk WhatsApp Web. Repo ini sekarang berisi satu paket npm dengan hasil build JavaScript dan deklarasi TypeScript yang sudah disimpan; source TypeScript, workspace pnpm, dan proses build monorepo tidak diperlukan saat instalasi konsumen.
 
-<p align="center">
-  <strong>Library TypeScript untuk berinteraksi dengan WhatsApp Web</strong><br>
-  Dibangun dengan semangat open source, dirapikan dengan sentuhan khas KenzBaileys.
-</p>
+Ini proyek komunitas, bukan produk resmi atau afiliasi WhatsApp/Meta. Gunakan secara bertanggung jawab dan patuhi lisensi serta ketentuan layanan terkait.
 
-<p align="center">
-  👨‍💻 Developer: <strong>Kenny Maheswara</strong> &nbsp;•&nbsp;
-  ✈️ Telegram: <a href="https://t.me/KenzBukanDev">@KenzBukanDev</a>
-</p>
+## Instalasi
 
----
+Tambahkan dependency berikut ke `package.json`:
 
-> 💜 **Selamat datang di KenzBaileys!** README ini merangkum paket, dokumentasi, dan langkah pengembangan proyek.
->
-> KenzBaileys merupakan fork/adaptasi dari proyek [Baileys](https://github.com/WhiskeySockets/Baileys) oleh WhiskeySockets. Proyek ini **bukan produk resmi atau afiliasi WhatsApp/Meta**; tetap hormati lisensi dan atribusi upstream.
-
-## 🌟 Tentang KenzBaileys
-
-KenzBaileys adalah monorepo yang berisi library TypeScript untuk WhatsApp Web beserta paket pendukungnya. Jika hanya ingin menggunakan library, instal paket yang dipublikasikan—tidak perlu meng-clone monorepo ini.
-
-## 📦 Paket dalam monorepo
-
-| Paket | Direktori | Kegunaan |
-|---|---|---|
-| [`baileys`](./packages/baileys) | `packages/baileys/` | Library TypeScript untuk WhatsApp Web. Dipublikasikan sebagai `baileys` dan juga tersedia sebagai `@whiskeysockets/baileys`. |
-| [`baileys-core`](./packages/core) | `packages/core/` | Core Rust → WebAssembly untuk protokol biner, Noise, Signal, app-state, dan message-secret crypto. |
-| [`protococktail`](./packages/proto) | `packages/proto/` | Skema protobuf WhatsApp dan generated bindings yang digunakan Baileys. |
-| [`libsignal`](./packages/libsignal) | `packages/libsignal/` | Implementasi Signal sessions dan sender keys di atas core. |
-| [`baileys-voip`](./packages/voip) | `packages/voip/` | Dukungan panggilan suara dan video berbasis WebAssembly. |
-
-## 🚀 Mulai cepat
-
-Untuk memakai library, instal paket `baileys` dari npm. Tidak perlu meng-clone repo ini jika tidak berniat mengembangkan monorepo.
-
-### Untuk kontributor
-
-```bash
-corepack enable
-pnpm install                    # Mengambil core prebuilt yang dipatok dari npm
-pnpm build                      # Build libsignal, lalu library baileys
-pnpm test                       # Unit test dan integration test
-pnpm lint                       # TypeScript dan ESLint
+```json
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "github:kennymaheswara1006-eng/KenzBaileys"
+  }
+}
 ```
 
-Untuk mengerjakan crate Rust (memerlukan `cargo`, `wasm-pack`, `wasm-opt`, dan `bun`):
+Lalu jalankan `npm install`. Instalasi tidak menjalankan script lifecycle, mengompilasi source, atau mengunduh/build WASM lokal. WASM disediakan oleh dependency npm `@whiskeysockets/baileys-core`.
 
-```bash
-BAILEYS_CORE_SKIP_PREBUILT=1 pnpm install
-pnpm build:core
+Node.js 20 atau lebih baru diperlukan.
+
+## Custom pairing code
+
+Custom pairing code 8 karakter sudah didukung oleh implementasi Baileys yang disertakan:
+
+```js
+import makeWASocket, { useMultiFileAuthState } from '@whiskeysockets/baileys'
+
+const { state, saveCreds } = await useMultiFileAuthState('./auth_info')
+const sock = makeWASocket({ auth: state, printQRInTerminal: false })
+
+sock.ev.on('creds.update', saveCreds)
+const phoneNumber = process.env.WHATSAPP_PHONE_NUMBER
+if (!phoneNumber) throw new Error('Set WHATSAPP_PHONE_NUMBER first')
+
+sock.ev.on('connection.update', async ({ qr }) => {
+  if (qr && !state.creds.registered) {
+    const code = await sock.requestPairingCode(phoneNumber, 'KENZTZY1')
+    console.log('Pairing code:', code)
+  }
+})
 ```
 
-Sebelum berkontribusi, baca [`AGENTS.md`](./AGENTS.md) untuk panduan setup, gaya kode, commit, dan proses pengembangan.
+Atur `WHATSAPP_PHONE_NUMBER` ke nomor akun dalam format internasional tanpa tanda `+`. Kode dikembalikan setelah WhatsApp menerima permintaan pairing; proses ini memerlukan koneksi jaringan aktif dan nomor yang dapat dipasangkan.
 
-## 📚 Dokumentasi & sumber daya
+## Tentang paket
 
-- [Indeks dokumentasi untuk AI](https://baileys.wiki/llms.txt)
-- [MCP dokumentasi Baileys](https://baileys.wiki/mcp)
-- [Sentinel Protocol Browser](https://sentinel.polymorfa.com/protocol/explorer?kind=proto-message)
-- [Status proyek upstream](https://baileys.wiki/status)
-- [Panduan menjalankan Baileys di production](https://baileys.wiki/production)
+Repo ini sebelumnya berupa monorepo pnpm. Sekarang branch default `main` memuat distribusi siap pakai di `lib/` dan `WAProto/`, serta menunjuk langsung ke hasil build tersebut melalui `main`, `types`, dan `exports`. Dependency runtime memakai paket npm yang sudah dipublikasikan, termasuk core WASM, sehingga pengguna tidak perlu pnpm, Rust, `wasm-pack`, proses fetch-prebuilt, ataupun lifecycle script untuk memakai paket.
 
-## 🛠️ Rilis
-
-Rilis paket monorepo mengikuti tag berikut:
-
-- **baileys** — `v<version>`
-- **protococktail** — `protococktail@<version>`; rilis sebelum versi baileys yang membutuhkannya.
-- **baileys-core** — `baileys-core@<version>`; rilis sebelum versi baileys yang membutuhkannya.
-- **libsignal** — `libsignal@<version>`; rilis setelah core yang menjadi dependensinya.
-- **baileys-voip** — `baileys-voip@<version>`; rilis setelah versi baileys yang dibutuhkannya.
-
-## 🗂️ Struktur proyek
-
-```text
-packages/
-  baileys/                  # Library TypeScript WhatsApp Web
-  core/                     # Core Rust dan loader TypeScript untuk WASM
-  proto/                    # Skema protobuf dan generated bindings
-  libsignal/                # Signal sessions dan sender keys
-  voip/                     # Fitur panggilan suara/video berbasis WASM
-docs/                       # Situs dokumentasi Baileys
-.github/workflows/          # CI dan workflow rilis
-```
-
-## 👨‍💻 Developer
-
-**Kenny Maheswara** — pengembang KenzBaileys  
-Telegram: **[@KenzBukanDev](https://t.me/KenzBukanDev)**
-
----
-
-<p align="center">
-  💜 Dibuat dengan semangat oleh <strong>KenzBaileys</strong> 💜<br>
-  <sub>Proyek komunitas; gunakan secara bertanggung jawab dan patuhi ketentuan layanan WhatsApp.</sub>
-</p>
+Kredit dan lisensi tetap mengikuti proyek upstream Baileys dan para kontributornya.
